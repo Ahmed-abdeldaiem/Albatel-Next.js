@@ -129,7 +129,7 @@ export default function HomeContent({ branches = [] }) {
       secondary: isRtl ? "تعرّف علينا" : "About us",
     },
     slide2: campaignOn ? {
-      eyebrow: isRtl ? `حملة قوائم ${season.fiscalYear}` : `FY${season.fiscalYear} audit season`,
+      eyebrow: isRtl ? `موسم المراجعة · قوائم ${season.fiscalYear}` : `FY${season.fiscalYear} audit season`,
       title: seasonMsg.headline,
       sub: isRtl
         ? "موسم القوائم لا يبدأ في يناير — من يعيّن مراجعه قبل الإقفال يحضر جرده، ويُنهي إقراره الزكوي وإيداعه في موعده ودون مفاجآت."

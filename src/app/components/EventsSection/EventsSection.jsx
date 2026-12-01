@@ -34,7 +34,7 @@ export default function EventsSection() {
       imageAlt: isRtl ? "حضور جرد المخزون" : "Stock count attendance",
       badge: isRtl ? "موسم المراجعة" : "Audit season",
       title: isRtl
-        ? `حملة مراجعة القوائم المالية ${season.fiscalYear}`
+        ? `مراجعة القوائم المالية ${season.fiscalYear}`
         : `FY${season.fiscalYear} financial statements audit`,
       when: `${next.title[lang]}: ${isRtl ? next.label.ar : next.label.en}`,
       body: isRtl

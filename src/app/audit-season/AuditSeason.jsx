@@ -150,7 +150,7 @@ export default function AuditSeason({ serverNow, branches = [] }) {
   const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
 
   const t = {
-    eyebrow: isRtl ? "حملة مراجعة القوائم المالية" : "Financial statements audit season",
+    eyebrow: isRtl ? "موسم مراجعة القوائم المالية" : "Financial statements audit season",
     h1: isRtl ? `مراجعة القوائم المالية ${year}` : `FY${year} Financial Statements Audit`,
     tagline: {
       early: isRtl ? "تبدأ الآن… لا في يناير" : "Starts now… not in January",
@@ -269,7 +269,7 @@ export default function AuditSeason({ serverNow, branches = [] }) {
       setStatus(null);
       const branch = branches.find((b) => String(b.id) === String(v.branch));
       const message = [
-        `طلب تعيين مراجع — حملة قوائم ${year}`,
+        `طلب تعيين مراجع — قوائم ${year}`,
         `المنشأة: ${v.company}`,
         v.activity ? `النشاط: ${v.activity}` : null,
       ]
@@ -284,7 +284,7 @@ export default function AuditSeason({ serverNow, branches = [] }) {
             phone: v.phone,
             email: v.email,
             message,
-            consultation_type: `مراجعة القوائم المالية — حملة قوائم ${year} / FY${year} audit campaign`,
+            consultation_type: `مراجعة القوائم المالية — موسم قوائم ${year} / FY${year} audit season`,
             branch: branch ? `${branch.name?.ar || ""} / ${branch.name?.en || ""}` : "",
             honeypot: v.hp_field,
           }),
