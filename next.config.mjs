@@ -1,6 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Spam URLs (?a=..., .php, admin paths) are answered with 410 in src/middleware.js
+  // Closed branches (see CLOSED_BRANCH_IDS in src/app/data/branches.js)
+  async redirects() {
+    return [
+      { source: '/branch/Jizan_Branch', destination: '/contact', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

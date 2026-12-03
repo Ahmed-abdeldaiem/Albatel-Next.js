@@ -180,14 +180,14 @@ export default function HomeContent({ branches = [] }) {
         ? [
             "مراجعون ومحاسبون قانونيون",
             "خبراء استشارات ضريبية وزكوية",
-            "خبراء استشارات إدارية واقتصادية وترجمة",
-            "خبراء استشارات قانونية",
+            "مستشارو الضرائب الدولية وتسعير المعاملات",
+            "خبراء الاستشارات المالية ومراجعة القوائم المالية",
           ]
         : [
             "Certified Public Accountants",
             "Zakat and tax consultants",
-            "Management, economic, and translation experts",
-            "Legal consultants",
+            "International tax and transfer pricing advisors",
+            "Financial advisory and financial statements audit experts",
           ],
       cta: isRtl ? "تعرّف على فريقنا" : "Meet our team",
     },

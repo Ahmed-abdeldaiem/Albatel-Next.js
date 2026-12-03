@@ -155,7 +155,7 @@ export const PUBLICATIONS = [
     authors: ["batel", "mohamed", "walid"],
     authorRole: "author",
     cover: "/Books/Book1.JPG",
-    coverBadge: { ar: "الأعلى مبيعًا", en: "Best Seller" },
+    coverBadge: { ar: "الأولى من نوعها عربيًا", en: "First of its kind in Arabic" },
     publisher: { ar: "دار فاروس للنشر والتوزيع", en: "Faros Publishing House" },
     price: 170,
     originalPrice: 250,

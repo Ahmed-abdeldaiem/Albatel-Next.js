@@ -44,11 +44,6 @@ const BRANCHES = [
     img: "https://raw.githubusercontent.com/Ahmed-abdeldaiem/Albatel-API/refs/heads/main/branches/b6.jpg",
   },
   {
-    id: "Jizan_Branch",
-    name: { ar: "جازان", en: "Jazan" },
-    img: "https://raw.githubusercontent.com/Ahmed-abdeldaiem/Albatel-API/refs/heads/main/branches/b7.jpg",
-  },
-  {
     id: "Al-Qassim_Branch",
     name: { ar: "القصيم", en: "Al-Qassim" },
     img: "https://raw.githubusercontent.com/Ahmed-abdeldaiem/Albatel-API/refs/heads/main/branches/b8.jpg",
@@ -106,9 +101,14 @@ export default function Branches() {
         </div>
 
         {/* Grid */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3  justify-center items-center gap-4 sm:gap-5">
+        <ul className="flex flex-wrap justify-center gap-4 sm:gap-5">
           {BRANCHES.map((branch, i) => (
-            <li key={branch.id} data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
+            <li
+              key={branch.id}
+              data-aos="fade-up"
+              data-aos-delay={(i % 3) * 80}
+              className="w-full sm:w-[calc((100%_-_1.25rem)/2)] lg:w-[calc((100%_-_2.5rem)/3)]"
+            >
               <Link
                 href={`/branch/${branch.id}`}
                 className="group block relative overflow-hidden rounded-3xl ring-1 ring-slate-200 shadow-sm bg-white hover:ring-blue-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-500"

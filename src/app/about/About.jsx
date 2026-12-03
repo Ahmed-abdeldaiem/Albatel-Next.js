@@ -31,7 +31,6 @@ const KSA_BRANCHES = [
   { id: "Khobar_Branch", ar: "الخبر", en: "Khobar" },
   { id: "Hafar_Al-Batin_Branch", ar: "حفر الباطن", en: "Hafar Al-Batin" },
   { id: "Khamis_Mushait_Branch", ar: "خميس مشيط", en: "Khamis Mushait" },
-  { id: "Jizan_Branch", ar: "جازان", en: "Jazan" },
   { id: "Al-Qassim_Branch", ar: "القصيم", en: "Al-Qassim" },
 ];
 
@@ -679,9 +678,14 @@ export default function About() {
             </p>
           </div>
 
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
+          <ul className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:gap-5">
             {KSA_BRANCHES.map((branch, i) => (
-              <li key={branch.id} data-aos="fade-up" data-aos-delay={(i % 5) * 60}>
+              <li
+                key={branch.id}
+                data-aos="fade-up"
+                data-aos-delay={(i % 5) * 60}
+                className="w-[calc((100%_-_0.75rem)/2)] sm:w-[calc((100%_-_2rem)/3)] lg:w-[calc((100%_-_5rem)/5)]"
+              >
                 <Link
                   href={`/branch/${branch.id}`}
                   className="group block h-full p-5 rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm hover:shadow-xl hover:ring-green-500 hover:-translate-y-1 transition-all duration-500 text-center"

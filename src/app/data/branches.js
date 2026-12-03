@@ -35,13 +35,19 @@ export const BRANCHES = [
     img: "https://raw.githubusercontent.com/Ahmed-abdeldaiem/Albatel-API/refs/heads/main/branches/b6.jpg",
   },
   {
-    id: "Jizan_Branch",
-    name: { ar: "جازان", en: "jazan" },
-    img: "https://raw.githubusercontent.com/Ahmed-abdeldaiem/Albatel-API/refs/heads/main/branches/b7.jpg",
-  },
-  {
     id: "Al-Qassim_Branch",
     name: { ar: "القصيم", en: "Al-Qassim" },
     img: "https://raw.githubusercontent.com/Ahmed-abdeldaiem/Albatel-API/refs/heads/main/branches/b8.jpg",
   },
 ];
+
+/**
+ * Branches that have closed. Firebase may still hold their records, so every
+ * page that reads the "branches" node filters them out with this list.
+ * (Their old /branch/<id> URLs are redirected in next.config.mjs.)
+ */
+export const CLOSED_BRANCH_IDS = ["Jizan_Branch"];
+
+export function withoutClosedBranches(list = []) {
+  return list.filter((b) => b && !CLOSED_BRANCH_IDS.includes(String(b.id)));
+}

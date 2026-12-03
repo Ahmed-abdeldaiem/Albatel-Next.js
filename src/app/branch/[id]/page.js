@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import BranchDetails from './BranchDetails';
 
 import { getFirebaseNode, toList, requireList } from '@/lib/firebase';
+import { withoutClosedBranches } from '@/app/data/branches';
 
 // Prebuilt at deploy time, refreshed once a day from Firebase.
 export const revalidate = 86400;
@@ -9,7 +10,7 @@ export const revalidate = 86400;
 // Firebase errors are thrown (not swallowed), so a failed fetch keeps the last
 // good page instead of caching a 404.
 async function getBranches() {
-  return toList(await getFirebaseNode('branches'));
+  return withoutClosedBranches(toList(await getFirebaseNode('branches')));
 }
 
 
@@ -80,7 +81,9 @@ export default async function BranchPage({ params }) {
 //  (Static Site Generation - SSG).
 export async function generateStaticParams() {
   // Fails the build if the node is unexpectedly empty, so the live pages stay up.
-  const branches = requireList(await getFirebaseNode('branches'), 'branches');
+  const branches = withoutClosedBranches(
+    requireList(await getFirebaseNode('branches'), 'branches')
+  );
 
   return branches.map((branch) => ({
     id: branch.id.toString(),

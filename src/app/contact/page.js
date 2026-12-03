@@ -1,10 +1,11 @@
 import ContactUs from "./ContactUs";
 
 import { getFirebaseNode, toList } from "@/lib/firebase";
+import { withoutClosedBranches } from "@/app/data/branches";
 
 // Firebase errors are thrown, so a failed refresh keeps the last good page.
 async function getBranches() {
-  return toList(await getFirebaseNode("branches"));
+  return withoutClosedBranches(toList(await getFirebaseNode("branches")));
 }
 
 // Branch contact details rarely change: refresh once a day (ISR).

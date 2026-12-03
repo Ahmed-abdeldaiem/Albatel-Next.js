@@ -1,10 +1,11 @@
 import HomeContent from "./HomeContent";
 
 import { getFirebaseNode, toList } from "@/lib/firebase";
+import { withoutClosedBranches } from "@/app/data/branches";
 
 // Firebase errors are thrown, so a failed refresh keeps the last good page.
 async function getBranches() {
-  return toList(await getFirebaseNode("branches"));
+  return withoutClosedBranches(toList(await getFirebaseNode("branches")));
 }
 
 export const metadata = {

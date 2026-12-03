@@ -216,7 +216,7 @@ export default function AuditSeason({ serverNow, branches = [] }) {
     trustTitle: isRtl ? "لماذا الباتل؟" : "Why Al-Batel?",
     stats: [
       { v: "2006", l: isRtl ? "خبرة منذ" : "Since" },
-      { v: "9", l: isRtl ? "فروع في المملكة" : "Branches in KSA" },
+      { v: "8", l: isRtl ? "فروع في المملكة" : "Branches in KSA" },
       { v: "+80", l: isRtl ? "من الكوادر المهنية" : "Professionals" },
       { v: "SOCPA", l: isRtl ? "ترخيص الهيئة السعودية للمراجعين" : "Licensed by SOCPA" },
     ],

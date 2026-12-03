@@ -461,37 +461,28 @@ export default function Footer() {
 
           <span className="text-xs sm:text-sm text-blue-100/70 inline-flex items-center gap-2">
             {t.developedBy}
-            <span className="text-white font-semibold">{t.developerName}</span>
-            <Link
-              href="/TeamMember/42"
+            <a
+              href="https://ahmadabdeldaiem.vercel.app/en"
               target="_blank"
-              aria-label={t.developerName}
-              className="inline-flex items-center"
+              rel="noopener noreferrer"
+              className="group relative inline-block font-semibold text-white rounded-sm transition-transform duration-500 ease-out hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-950"
             >
-              <img
-                src="/BatelLogo1.png"
-                className="w-6 h-6 hover:rotate-180 transition-transform duration-700"
-                alt=""
+              {/* Base text */}
+              <span className="transition-opacity duration-500 ease-out group-hover:opacity-0">
+                {t.developerName}
+              </span>
+              {/* Gradient text that fades in on hover */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-r from-green-300 via-sky-300 to-green-300 bg-[length:200%_100%] bg-left bg-clip-text text-transparent opacity-0 transition-[opacity,background-position] duration-700 ease-out group-hover:opacity-100 group-hover:bg-right"
+              >
+                {t.developerName}
+              </span>
+              {/* Underline that grows from the reading start */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1 start-0 h-px w-full origin-left rtl:origin-right scale-x-0 bg-gradient-to-r from-green-400 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100"
               />
-            </Link>
-           
-            <a
-              href="https://www.linkedin.com/in/ahmed-abdeldaiem-a26079227/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Developer LinkedIn"
-              className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 hover:bg-blue-500 transition-colors duration-300"
-            >
-              <i className="fa-brands fa-linkedin-in text-[11px]" />
-            </a>
-            <a
-              href="https://mail.google.com/mail/?view=cm&to=ahmadabdeldaiem18@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Developer Email"
-              className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white/10 hover:bg-red-500 transition-colors duration-300"
-            >
-              <i className="fa-brands fa-google text-[11px]" />
             </a>
           </span>
         </div>

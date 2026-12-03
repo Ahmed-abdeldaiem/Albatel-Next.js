@@ -1,5 +1,6 @@
 const BASE_URL = "https://www.albatelcpa.com";
 import { getFirebaseNode, toList } from "@/lib/firebase";
+import { withoutClosedBranches } from "@/app/data/branches";
 
 // Regenerate the sitemap once a day (it only changes when pages are added).
 export const revalidate = 86400;
@@ -15,7 +16,7 @@ async function getTeam() {
 }
 
 async function getBranches() {
-  return toList(await getFirebaseNode("branches"));
+  return withoutClosedBranches(toList(await getFirebaseNode("branches")));
 }
 
 

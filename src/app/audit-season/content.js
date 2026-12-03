@@ -225,8 +225,8 @@ export const AUDIT_FAQ = [
       en: "Do you provide audit services outside Riyadh?",
     },
     a: {
-      ar: "نعم، نخدم عملاءنا من مقرنا الرئيسي في الرياض وعبر 9 فروع في المملكة، منها جدة والمدينة المنورة والخبر والقصيم وحفر الباطن وخميس مشيط وجازان.",
-      en: "Yes. We serve clients from our Riyadh head office and 9 branches across the Kingdom, including Jeddah, Madinah, Al Khobar, Qassim, Hafr Al-Batin, Khamis Mushait and Jazan.",
+      ar: "نعم، نخدم عملاءنا من مقرنا الرئيسي في الرياض وعبر 8 فروع في المملكة، منها جدة والمدينة المنورة والخبر والقصيم وحفر الباطن وخميس مشيط.",
+      en: "Yes. We serve clients from our Riyadh head office and 8 branches across the Kingdom, including Jeddah, Madinah, Al Khobar, Qassim, Hafr Al-Batin and Khamis Mushait.",
     },
   },
   {

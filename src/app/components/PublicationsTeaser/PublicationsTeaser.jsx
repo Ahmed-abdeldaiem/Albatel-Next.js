@@ -82,7 +82,7 @@ export default function PublicationsTeaser() {
               <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                 <path d="M12 .587l3.668 7.431 8.332 1.21-6.001 5.85 1.417 8.265L12 18.897l-7.416 4.446 1.417-8.265L0 9.228l8.332-1.21z" />
               </svg>
-              {isRtl ? "الأعلى مبيعًا" : "Best Seller"}
+              {isRtl ? "الأولى من نوعها عربيًا" : "First of its kind in Arabic"}
             </div>
           </div>
 
