@@ -123,6 +123,7 @@ export default function Footer() {
     rights: isRtl
       ? `© ${new Date().getFullYear()} جميع الحقوق محفوظة — الباتل`
       : `© ${new Date().getFullYear()} All Rights Reserved — Al-Batel`,
+    privacy: isRtl ? "سياسة الخصوصية" : "Privacy Policy",
     developedBy: isRtl ? "تطوير" : "Developed by",
     developerName: "Ahmed Abdeldaiem",
     pubs: {
@@ -455,8 +456,19 @@ export default function Footer() {
             BOTTOM BAR: Copyright + Developer credits
             ======================================================= */}
         <div className="mt-6 pt-5 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-center">
-          <span className="text-xs sm:text-sm text-blue-100/70">
-            {t.rights}
+          <span className="text-xs sm:text-sm text-blue-100/70 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>{t.rights}</span>
+            <span aria-hidden="true" className="w-1 h-1 rounded-full bg-blue-100/40" />
+            <Link
+              href="/privacy-policy"
+              className="group relative inline-block text-blue-100/80 transition-colors duration-500 ease-out hover:text-green-300 focus-visible:outline-none focus-visible:text-green-300"
+            >
+              {t.privacy}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1 start-0 h-px w-full origin-left rtl:origin-right scale-x-0 bg-gradient-to-r from-green-400 to-sky-400 transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
+              />
+            </Link>
           </span>
 
           <span className="text-xs sm:text-sm text-blue-100/70 inline-flex items-center gap-2">

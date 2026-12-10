@@ -38,6 +38,12 @@ export default async function sitemap() {
       images: [BASE_URL + "/audit-season/og-audit-season.jpg"],
     },
     {
+      url: BASE_URL + "/privacy-policy",
+      lastModified: new Date("2026-12-10"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
       url: BASE_URL + "/about",
       lastModified: now,
       changeFrequency: "monthly",
