@@ -493,6 +493,7 @@ export const PUBLICATIONS = [
       ar: "برعاية رسمية وحصرية من مؤسسة باتل عبدالله الباتل للبحوث والدراسات",
       en: "Under the exclusive official patronage of the Batel Abdullah Al-Batel Foundation for Research and Studies",
     },
+    sponsorUrl: "https://www.albatel-research.org/",
     price: 99,
     originalPrice: 150,
     currency: { ar: "﷼", en: "SAR" },
@@ -607,6 +608,25 @@ export const PUBLICATIONS = [
       },
     },
     events: [],
+    videos: {
+      title: {
+        ar: "الإعلان الرسمي — معرض القاهرة الدولي للكتاب 2027",
+        en: "Official announcement — Cairo International Book Fair 2027",
+      },
+      sub: {
+        ar: "رسميًا: يشارك كتاب «الفساد والاحتيال في الرياضة» في معرض القاهرة الدولي للكتاب، بلقاء حول الكتاب يوم الخميس 21 يناير 2027 — برعاية مؤسسة باتل عبدالله الباتل للبحوث والدراسات.",
+        en: "Officially: “Corruption and Fraud in Sports” takes part in the Cairo International Book Fair, with a talk on the book on Thursday, 21 January 2027 — sponsored by the Batel Abdullah Al-Batel Foundation for Research and Studies.",
+      },
+      featured: {
+        id: "nY8w7_x2Tmk",
+        title: {
+          ar: "«الفساد والاحتيال في الرياضة» في معرض القاهرة الدولي للكتاب 2027 | إعلان رسمي",
+          en: "“Corruption and Fraud in Sports” at the Cairo International Book Fair 2027 | Official announcement",
+        },
+        uploadDate: "2026-12-17",
+      },
+      clips: [],
+    },
     testimonialQuote: {
       ar: "حماية الرياضة من العبث ليست رفاهية — بل شرط لمصداقية الصناعة وكرامة المنافسة.",
       en: "Protecting sports from manipulation is not a luxury — it is a condition for the credibility of the industry and the dignity of competition.",

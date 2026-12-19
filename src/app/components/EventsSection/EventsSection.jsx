@@ -51,13 +51,18 @@ export default function EventsSection() {
       key: ev.key,
       image: ev.image,
       imagePosition: ev.imagePosition,
+      imageFit: ev.imageFit,
       imageAlt: ev.imageCaption[lang],
       badge: isRtl ? "قريبًا" : "Coming soon",
       title: ev.title[lang],
       when: ev.dates ? ev.dates[lang] : ev.when[lang],
-      body: ev.booth ? `${ev.description[lang]} ${ev.booth[lang]}` : ev.description[lang],
-      note: ev.booth ? null : ev.pending[lang],
-      cta: isRtl ? "إصداراتنا في المعرض" : "Our books at the fair",
+      body: ev.description[lang],
+      note: ev.booth
+        ? `${ev.location[lang]} · ${ev.booth[lang]}`
+        : ev.pending[lang],
+      cta: ev.books?.length === 1
+        ? (isRtl ? "تفاصيل الكتاب والفعالية" : "Book & event details")
+        : (isRtl ? "إصداراتنا في المعرض" : "Our books at the fair"),
       href: ev.href,
       tone: "sky",
     });
@@ -89,26 +94,43 @@ export default function EventsSection() {
                   alt={c.imageAlt}
                   fill
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className={
+                    c.imageFit === "contain"
+                      ? "object-contain"
+                      : "object-cover transition-transform duration-700 group-hover:scale-105"
+                  }
                   style={{ objectPosition: c.imagePosition || "center" }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/70 to-transparent" />
-                <span
-                  className={`absolute top-4 start-4 rounded-full px-3 py-1 text-xs font-bold text-white ${
-                    c.tone === "emerald" ? "bg-emerald-500" : "bg-sky-500"
-                  }`}
-                >
-                  {c.badge}
-                </span>
-                <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 text-sm font-semibold text-white">
-                  <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M3 10h18M8 3v4M16 3v4" />
-                  </svg>
-                  {c.when}
-                </span>
+                {c.imageFit !== "contain" && (
+                  <div className="absolute inset-0 bg-gradient-to-t from-blue-950/70 to-transparent" />
+                )}
+                {/* A poster carries its own text, so nothing is laid over it. */}
+                {c.imageFit !== "contain" && (
+                  <>
+                    <span
+                      className={`absolute top-4 start-4 rounded-full px-3 py-1 text-xs font-bold text-white ${
+                        c.tone === "emerald" ? "bg-emerald-500" : "bg-sky-500"
+                      }`}
+                    >
+                      {c.badge}
+                    </span>
+                    <span className="absolute bottom-4 start-4 inline-flex items-center gap-2 text-sm font-semibold text-white">
+                      <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                        <path d="M3 10h18M8 3v4M16 3v4" />
+                      </svg>
+                      {c.when}
+                    </span>
+                  </>
+                )}
               </div>
               <div className="flex flex-1 flex-col p-6">
+                {c.imageFit === "contain" && (
+                  <p className="mb-2 inline-flex items-center gap-2 text-sm font-bold text-sky-700">
+                    <span className="rounded-full bg-sky-500 px-2.5 py-0.5 text-xs text-white">{c.badge}</span>
+                    {c.when}
+                  </p>
+                )}
                 <h3 className="text-xl font-bold text-blue-950">{c.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.body}</p>
                 {c.note && (

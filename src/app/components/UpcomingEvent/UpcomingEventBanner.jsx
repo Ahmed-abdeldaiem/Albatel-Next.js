@@ -64,19 +64,47 @@ export default function UpcomingEventBanner({ bookSlug }) {
                     {ev.pending[lang]}
                   </p>
                 )}
+                {(ev.links?.length > 0 || ev.poster) && (
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    {ev.links?.map((l) => (
+                      <a
+                        key={l.href}
+                        href={l.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-blue-950 transition hover:bg-emerald-100"
+                      >
+                        {l.label[lang]}
+                        <span aria-hidden>↗</span>
+                      </a>
+                    ))}
+                    {ev.poster && (
+                      <a
+                        href={ev.poster}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/10"
+                      >
+                        {isRtl ? "عرض البوستر كاملًا" : "View full poster"}
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
-              <div className="relative min-h-[16rem]">
+              <div className={`relative ${ev.imageFit === "contain" ? "aspect-[16/9] self-center bg-[#0c2236] md:me-6 md:overflow-hidden md:rounded-2xl" : "min-h-[16rem]"}`}>
                 <Image
                   src={ev.image}
                   alt={ev.imageCaption[lang]}
                   fill
                   sizes="(min-width: 768px) 40vw, 100vw"
-                  className="object-cover"
+                  className={ev.imageFit === "contain" ? "object-contain" : "object-cover"}
                   style={{ objectPosition: ev.imagePosition || "center" }}
                 />
-                <span className="absolute bottom-3 start-3 end-3 rounded-xl bg-blue-950/80 px-3 py-2 text-xs font-semibold backdrop-blur">
-                  {ev.imageCaption[lang]}
-                </span>
+                {ev.imageFit !== "contain" && (
+                  <span className="absolute bottom-3 start-3 end-3 rounded-xl bg-blue-950/80 px-3 py-2 text-xs font-semibold backdrop-blur">
+                    {ev.imageCaption[lang]}
+                  </span>
+                )}
               </div>
             </article>
           );

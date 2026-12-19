@@ -274,7 +274,18 @@ export default function PublicationDetail({ pub }) {
                   <svg className="w-4 h-4 mt-0.5 flex-shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z" />
                   </svg>
-                  <span>{pub.sponsor[lang]}</span>
+                  {pub.sponsorUrl ? (
+                    <a
+                      href={pub.sponsorUrl}
+                      target="_blank"
+                      rel="noopener"
+                      className="underline decoration-emerald-300/50 underline-offset-4 hover:text-white"
+                    >
+                      {pub.sponsor[lang]}
+                    </a>
+                  ) : (
+                    <span>{pub.sponsor[lang]}</span>
+                  )}
                 </div>
               )}
 
@@ -845,7 +856,13 @@ export default function PublicationDetail({ pub }) {
 
           {pub.sponsor && (
             <p className="mt-2 text-xs font-semibold text-emerald-700">
-              {pub.sponsor[lang]}
+              {pub.sponsorUrl ? (
+                <a href={pub.sponsorUrl} target="_blank" rel="noopener" className="hover:underline">
+                  {pub.sponsor[lang]}
+                </a>
+              ) : (
+                pub.sponsor[lang]
+              )}
             </p>
           )}
         </div>

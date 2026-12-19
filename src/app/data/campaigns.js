@@ -166,36 +166,49 @@ export const UPCOMING_EVENTS = [
     key: "cairo-book-fair-2027",
     type: "book-fair",
     visibleFrom: "2026-11-26",
-    // Fair dates not announced yet — once they are, fill `dates` and set this
-    // to the day after the fair closes.
-    visibleUntil: "2027-03-01",
+    visibleUntil: "2027-01-22", // the day after the talk
     title: {
-      ar: "معرض القاهرة الدولي للكتاب 2027",
-      en: "Cairo International Book Fair 2027",
+      ar: "«الفساد والاحتيال في الرياضة» في معرض القاهرة الدولي للكتاب",
+      en: "“Corruption and Fraud in Sports” at the Cairo International Book Fair",
     },
-    when: { ar: "الموعد يُعلن قريبًا", en: "Dates to be announced" },
-    dates: null, // e.g. { ar: "22 يناير – 3 فبراير 2027", en: "22 Jan – 3 Feb 2027" }
-    booth: null, // e.g. { ar: "دار فاروس العلمية — جناح C35", en: "Faros Scientific House — Booth C35" }
-    signing: null, // e.g. { ar: "الجمعة 29 يناير، 5 مساءً", en: "Friday 29 Jan, 5 PM" }
+    when: { ar: "الخميس 21 يناير 2027", en: "Thursday, 21 January 2027" },
+    dates: {
+      ar: "الخميس 21 يناير 2027 · من 6 إلى 7 مساءً",
+      en: "Thursday, 21 January 2027 · 6–7 PM",
+    },
+    booth: { ar: "القاعة (1) · C26", en: "Hall 1 · C26" },
+    signing: null,
     location: {
-      ar: "القاهرة، جمهورية مصر العربية",
-      en: "Cairo, Egypt",
+      ar: "مركز مصر للمعارض الدولية · التجمع الخامس، القاهرة",
+      en: "Egypt International Exhibition Center · Fifth Settlement, Cairo",
     },
     pending: {
-      ar: "موعد المعرض وتفاصيل الجناح وحفل التوقيع تُعلن فور اعتمادها",
-      en: "Fair dates, booth and signing details will be announced once confirmed",
+      ar: "التفاصيل تُعلن قريبًا",
+      en: "Details will be announced soon",
     },
     description: {
-      ar: "بعد ندوة علمية وحفل توقيع لاقيا حضورًا لافتًا في الدورة الماضية، نتطلّع بشغف إلى العودة إلى معرض القاهرة الدولي للكتاب بإصداراتنا الثلاثة، ولقاء القرّاء والمؤلفين من جديد.",
-      en: "After a well-attended seminar and book signing at the last edition, we look forward to returning to the Cairo International Book Fair with all three of our publications — and meeting readers and the authors once again.",
+      ar: "رسميًا: يشارك كتاب «الفساد والاحتيال في الرياضة» في الدورة 58 من معرض القاهرة الدولي للكتاب، بلقاء حول الكتاب مع مؤلفيه باتل عبدالله الباتل ومحمد عرفة ووليد منير — برعاية مؤسسة باتل عبدالله الباتل للبحوث والدراسات، الراعي الأول للإصدار.",
+      en: "Officially: “Corruption and Fraud in Sports” takes part in the 58th Cairo International Book Fair, with a talk on the book with its authors Batel Abdullah Al-Batel, Mohamed Arafa and Walid Mounir — sponsored by the Batel Abdullah Al-Batel Foundation for Research and Studies, the book's lead sponsor.",
     },
-    books: ["football-economics", "internal-audit", "sports-corruption-fraud"],
-    href: "/publications",
-    image: "/Books/cairo-2026-seminar.jpg",
-    imagePosition: "50% 35%", // keep the three authors and the fair logo in frame
+    books: ["sports-corruption-fraud"],
+    href: "/publications/sports-corruption-fraud",
+    links: [
+      {
+        href: "https://youtu.be/nY8w7_x2Tmk",
+        label: { ar: "شاهد الإعلان الرسمي", en: "Watch the official video" },
+      },
+      {
+        href: "https://www.albatel-research.org/",
+        label: { ar: "موقع المؤسسة الراعية", en: "Sponsoring foundation" },
+      },
+    ],
+    // Official poster: shown whole (no crop, no overlays) so its text stays readable.
+    image: "/Books/cairo-2027-sports-fraud-poster-wide.webp",
+    imageFit: "contain",
+    poster: "/Books/cairo-2027-sports-fraud-poster.webp",
     imageCaption: {
-      ar: "المؤلفون الثلاثة في الندوة العلمية — معرض القاهرة 2026",
-      en: "The three authors at the seminar — Cairo fair 2026",
+      ar: "الإعلان الرسمي — «الفساد والاحتيال في الرياضة» في معرض القاهرة الدولي للكتاب، الخميس 21 يناير 2027",
+      en: "Official poster — “Corruption and Fraud in Sports” at the Cairo International Book Fair, Thursday 21 January 2027",
     },
   },
 ];
